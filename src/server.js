@@ -1,14 +1,11 @@
-const express = require('express');
+import express from 'express';
+import todoRoutes from './routes/todoRoutes.js';
 
 const app = express();
 const PORT = 3000;
 
-const todoRoutes = require('./routes/todoRoutes');
-
-// Middleware
 app.use(express.json());
 
-// Routes
 app.use('/api/todos', todoRoutes);
 
 app.get('/', (req, res) => {

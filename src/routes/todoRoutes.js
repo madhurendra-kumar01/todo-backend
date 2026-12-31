@@ -1,13 +1,14 @@
-const express = require('express');
-const router = express.Router();
+import express from 'express';
 
-const {
+import {
     getAllTodos,
     getTodoById,
     createTodo,
     updateTodo,
     deleteTodo
-} = require('../controllers/todoController');
+} from '../controllers/todoController.js';
+
+const router = express.Router();
 
 router.get('/', getAllTodos);
 router.get('/:id', getTodoById);
@@ -15,4 +16,4 @@ router.post('/', createTodo);
 router.put('/:id', updateTodo);
 router.delete('/:id', deleteTodo);
 
-module.exports = router;
+export default router;
