@@ -1,15 +1,20 @@
-
 const express = require('express');
 
 const app = express();
-
 const PORT = 3000;
 
-app.get('/', (_req, res) => {
+const todoRoutes = require('./routes/todoRoutes');
+
+// Middleware
+app.use(express.json());
+
+// Routes
+app.use('/api/todos', todoRoutes);
+
+app.get('/', (req, res) => {
     res.send('Welcome to Todo Backend API');
 });
 
-// Start the server
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
