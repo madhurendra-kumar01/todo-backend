@@ -2,9 +2,15 @@ import AppError from '../utils/AppError.js';
 
 // Validate Todo ID
 export const validateTodoId = (req, res, next) => {
-    const id = Number(req.params.id);
+    const rawId = req.params.id;
 
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!/^[1-9]\d*$/.test(rawId)) {
+        return next(new AppError('Invalid Todo ID', 400));
+    }
+
+    const id = Number(rawId);
+
+    if (!Number.isSafeInteger(id)) {
         return next(new AppError('Invalid Todo ID', 400));
     }
 
@@ -26,6 +32,12 @@ export const validateCreateTodo = (req, res, next) => {
 // Validate update data
 export const validateUpdateTodo = (req, res, next) => {
     const { title, completed } = req.body ?? {};
+
+    if (title === undefined && completed === undefined) {
+        return next(
+            new AppError('At least one field is required', 400)
+        );
+    }
 
     if (title !== undefined) {
         if (typeof title !== 'string' || !title.trim()) {

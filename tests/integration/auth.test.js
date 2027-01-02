@@ -3,7 +3,7 @@ import { describe, test, expect } from '@jest/globals';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 
-import app from '../src/app.js';
+import app from '../../src/app.js';
 
 const createEmail = () => `test-${randomUUID()}@example.com`;
 
